@@ -159,7 +159,7 @@ def cmd_open(args) -> int:
     if os.environ.get("DISPLAY") and _try_xdg(pdf):
         print(dim("opened in your PDF viewer"))
     else:
-        host = os.uname().nodename if hasattr(os, "uname") else "hasking"
+        host = os.uname().nodename if hasattr(os, "uname") else "localhost"
         print(dim("headless server, copy it to your machine with:"))
         print(f"   scp {host}:{pdf} .")
     return 0

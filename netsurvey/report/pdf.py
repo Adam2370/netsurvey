@@ -91,7 +91,7 @@ def _context(report) -> dict:
 
     return {
         "logo_uri": _logo_uri(),
-        "company": meta.get("company") or os.environ.get("NETSURVEY_COMPANY", "Sora"),
+        "company": meta.get("company") or os.environ.get("NETSURVEY_COMPANY", "Your Company"),
         "technician": meta.get("technician") or os.environ.get("NETSURVEY_TECH", "Hassana Adamou"),
         "site": meta.get("site") or "Network Site Survey",
         "address": meta.get("site_address") or "",

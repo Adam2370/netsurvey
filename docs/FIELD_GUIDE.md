@@ -3,7 +3,7 @@
 How to run a survey at a client site.
 
 ## Before you go
-- Authorization is covered by the signed Sora client contract. `netsurvey authorize`
+- Authorization is covered by your signed client engagement. `netsurvey authorize`
   only records the job for the audit trail; it never blocks scanning.
 - On the Pi: fully charged / powered, Ethernet cable, and any USB radios you own.
 
@@ -15,11 +15,11 @@ How to run a survey at a client site.
    ```
 3. Record the job (optional, for the report header):
    ```bash
-   netsurvey authorize --client "West Grove Pizza" --site "12155 Valley View St" --contract WO-123
+   netsurvey authorize --client "Example Client" --site "123 Example St, Anytown" --contract WO-0001
    ```
 4. Run the survey (use sudo for OS detection + raw sockets):
    ```bash
-   sudo netsurvey scan all --client "West Grove Pizza" --site "Garden Grove" --json
+   sudo netsurvey scan all --client "Example Client" --site "Example City" --json
    ```
 5. Review live:
    ```bash
