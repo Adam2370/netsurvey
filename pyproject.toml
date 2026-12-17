@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netsurvey"
+version = "0.1.0"
+description = "Single-command network + IoT + RF site-survey appliance for Linux and Raspberry Pi"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Hassana Adamou" }]
+keywords = ["network", "discovery", "site-survey", "iot", "nmap", "raspberry-pi"]
+dependencies = [
+    "jinja2>=3.1",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+pdf = ["weasyprint>=60"]
+oui = ["manuf>=1.1.5"]
+all = ["weasyprint>=60", "manuf>=1.1.5"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+netsurvey = "netsurvey.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Adam2370/netsurvey"
+
+[tool.setuptools.packages.find]
+include = ["netsurvey*"]
+
+[tool.setuptools.package-data]
+"netsurvey.report" = ["templates/*.html"]
+"netsurvey.web" = ["templates/*.html"]

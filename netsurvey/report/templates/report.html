@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 18mm 16mm; @bottom-center { content: "NetSurvey site survey  .  page " counter(page); font-size: 9px; color: #888; } }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; color: #1b1b1b; font-size: 11px; line-height: 1.5; }
+  .eyebrow { color: #1d9e75; font-weight: bold; letter-spacing: 3px; font-size: 10px; }
+  h1 { font-size: 26px; margin: 2px 0 2px; }
+  .sub { color: #555; font-size: 14px; margin-bottom: 14px; }
+  .meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  .meta td { padding: 2px 8px 2px 0; }
+  .meta .k { color: #777; width: 130px; }
+  h2 { font-size: 15px; margin: 20px 0 6px; border-bottom: 2px solid #1d9e75; padding-bottom: 3px; }
+  .cards { width: 100%; border-collapse: separate; border-spacing: 8px 0; margin: 8px 0; }
+  .cards td { border: 1px solid #e3e3e3; border-radius: 8px; padding: 8px 10px; width: 25%; }
+  .cards .lbl { color: #777; font-size: 9px; }
+  .cards .num { font-size: 20px; font-weight: bold; }
+  table.devs { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  table.devs th { text-align: left; background: #f4f4f4; padding: 5px 6px; border-bottom: 1.5px solid #ddd; font-size: 10px; }
+  table.devs td { padding: 4px 6px; border-bottom: 1px solid #eee; font-size: 10px; vertical-align: top; }
+  .tag { display: inline-block; background: #eef6f2; color: #0f6e56; border-radius: 10px; padding: 0 6px; font-size: 9px; }
+  .muted { color: #999; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">NETSURVEY</div>
+  <h1>Network Site Survey</h1>
+  <div class="sub">{{ site or "Site survey" }}</div>
+
+  <table class="meta">
+    <tr><td class="k">Client</td><td>{{ client or "—" }}</td><td class="k">Scan type</td><td>{{ meta.verb }} ({{ meta.profile }})</td></tr>
+    <tr><td class="k">Date</td><td>{{ date }}</td><td class="k">Duration</td><td>{{ meta.duration_s }} s</td></tr>
+    <tr><td class="k">Subnets</td><td>{{ ", ".join(meta.subnets) or "auto" }}</td><td class="k">Devices</td><td>{{ meta.device_count }}</td></tr>
+    {% if meta.speed and meta.speed.download_mbps %}
+    <tr><td class="k">WAN speed</td><td>{{ meta.speed.download_mbps }} / {{ meta.speed.upload_mbps }} Mbps</td><td class="k">Contract ref</td><td>{{ contract or "per Sora contract" }}</td></tr>
+    {% endif %}
+  </table>
+
+  <table class="cards"><tr>
+    <td><div class="lbl">Devices found</div><div class="num">{{ meta.device_count }}</div></td>
+    <td><div class="lbl">Collectors active</div><div class="num">{{ active }}</div></td>
+    <td><div class="lbl">Collectors skipped</div><div class="num">{{ skipped }}</div></td>
+    <td><div class="lbl">Open services</div><div class="num">{{ service_count }}</div></td>
+  </tr></table>
+
+  <h2>Device inventory</h2>
+  <table class="devs">
+    <tr><th>IP</th><th>MAC</th><th>Vendor</th><th>Type</th><th>Host</th><th>Open ports</th></tr>
+    {% for d in devices %}
+    <tr>
+      <td>{{ ", ".join(d.ips) }}</td>
+      <td>{{ d.mac or "" }}</td>
+      <td>{{ d.vendor or "" }}</td>
+      <td>{% if d.device_type %}<span class="tag">{{ d.device_type }}</span>{% endif %}</td>
+      <td>{{ d.hostname or "" }}</td>
+      <td>{{ d.open_ports|join(", ") }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Collector status</h2>
+  <table class="devs">
+    <tr><th>Collector</th><th>Status</th><th>Note</th></tr>
+    {% for name, c in meta.collectors.items() %}
+    <tr><td>{{ name }}</td><td>{{ c.status }}</td><td class="muted">{{ c.note }}</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

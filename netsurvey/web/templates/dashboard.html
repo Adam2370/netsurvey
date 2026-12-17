@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NetSurvey dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #0f1115; color: #e8e8e8; }
+  header { padding: 14px 20px; background: #15181e; border-bottom: 1px solid #262b33; }
+  header b { color: #1d9e75; }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; height: calc(100vh - 54px); }
+  #cy { height: 100%; border-right: 1px solid #262b33; }
+  .panel { overflow: auto; padding: 14px 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: #9aa4b2; border-bottom: 1px solid #2a2f38; padding: 6px; position: sticky; top: 0; background: #0f1115; }
+  td { padding: 6px; border-bottom: 1px solid #1c2129; }
+  .tag { background: #11352a; color: #4fd1a5; border-radius: 10px; padding: 1px 8px; font-size: 11px; }
+  .meta { color: #9aa4b2; font-size: 12px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<header><b>NetSurvey</b> &nbsp; network dashboard</header>
+<div class="wrap">
+  <div id="cy"></div>
+  <div class="panel">
+    <div class="meta" id="meta">loading…</div>
+    <table><thead><tr><th>IP</th><th>Vendor</th><th>Type</th><th>Host</th><th>Ports</th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  </div>
+</div>
+<script>
+async function load() {
+  const d = await (await fetch('/api/latest')).json();
+  const g = await (await fetch('/api/graph')).json();
+  const m = d.meta || {};
+  document.getElementById('meta').textContent =
+    `${m.device_count||0} devices · ${m.verb||''} (${m.profile||''}) · ${m.duration_s||0}s` +
+    (m.speed && m.speed.download_mbps ? ` · WAN ${m.speed.download_mbps}/${m.speed.upload_mbps} Mbps` : '');
+  const rows = document.getElementById('rows');
+  rows.innerHTML = (d.devices||[]).map(x => `<tr>
+     <td>${(x.ips||[]).join(', ')}</td><td>${x.vendor||''}</td>
+     <td>${x.device_type?`<span class="tag">${x.device_type}</span>`:''}</td>
+     <td>${x.hostname||''}</td><td>${(x.open_ports||[]).join(', ')}</td></tr>`).join('');
+  cytoscape({
+    container: document.getElementById('cy'),
+    elements: [...g.nodes, ...g.edges],
+    layout: { name: 'concentric', minNodeSpacing: 40 },
+    style: [
+      { selector: 'node', style: { 'label': 'data(label)', 'color': '#e8e8e8',
+        'font-size': 9, 'background-color': '#1d9e75', 'width': 16, 'height': 16 } },
+      { selector: 'node[type="gateway"]', style: { 'background-color': '#e0a21e', 'width': 26, 'height': 26 } },
+      { selector: 'node[type="camera"]', style: { 'background-color': '#c0392b' } },
+      { selector: 'edge', style: { 'width': 1, 'line-color': '#394150' } }
+    ]
+  });
+}
+load();
+</script>
+</body>
+</html>

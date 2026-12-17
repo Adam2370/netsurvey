@@ -1,0 +1,63 @@
+"""Unit tests for collector parsers and the device merge logic (no hardware needed)."""
+from netsurvey.collectors.arp import parse as arp_parse
+from netsurvey.collectors.ports import parse as ports_parse
+from netsurvey.collectors.mdns import parse as mdns_parse
+from netsurvey.collectors.ssdp import classify
+from netsurvey.models import Device, merge_devices, norm_mac
+
+
+def test_norm_mac():
+    assert norm_mac("74-FA-29-14-2C-27") == "74:fa:29:14:2c:27"
+    assert norm_mac("not-a-mac") is None
+
+
+def test_arp_parse():
+    sample = (
+        "192.168.1.1\t90:d3:cf:ec:ef:1e\tAskey Computer\n"
+        "192.168.1.164\t8c:44:a5:05:4c:a5\tCisco\n"
+        "garbage line\n"
+    )
+    devs = arp_parse(sample)
+    assert len(devs) == 2
+    assert devs[0].mac == "90:d3:cf:ec:ef:1e"
+    assert "192.168.1.1" in devs[0].ips
+
+
+def test_ports_parse():
+    xml = """<nmaprun><host><status state="up"/>
+      <address addr="192.168.2.63" addrtype="ipv4"/>
+      <address addr="00:11:62:55:67:27" addrtype="mac" vendor="Star Micronics"/>
+      <ports><port protocol="tcp" portid="9100"><state state="open"/>
+        <service name="jetdirect"/></port>
+      <port protocol="tcp" portid="80"><state state="open"/>
+        <service name="http" product="GoAhead"/></port></ports></host></nmaprun>"""
+    devs = ports_parse(xml)
+    assert len(devs) == 1
+    d = devs[0]
+    assert d.mac == "00:11:62:55:67:27"
+    assert d.vendor == "Star Micronics"
+    assert d.open_ports == {80, 9100}
+
+
+def test_mdns_parse():
+    line = "=;eth0;IPv4;Living Room;_googlecast._tcp;local;chromecast.local;192.168.1.135;8009;txt"
+    devs = mdns_parse(line)
+    assert devs and devs[0].device_type == "media"
+    assert "192.168.1.135" in devs[0].ips
+
+
+def test_ssdp_classify():
+    assert classify("Hikvision NVR", "urn:camera") == "camera"
+    assert classify("Roku", "urn:dial") == "media"
+
+
+def test_merge_by_mac_then_ip():
+    a = Device(mac="aa:bb:cc:dd:ee:ff", ips={"10.0.0.5"}, sources={"arp"})
+    b = Device(ips={"10.0.0.5"}, open_ports={80}, sources={"ports"})
+    c = Device(mac="aa:bb:cc:dd:ee:ff", hostname="printer", sources={"mdns"})
+    merged = merge_devices([a, b, c])
+    assert len(merged) == 1
+    m = merged[0]
+    assert m.open_ports == {80}
+    assert m.hostname == "printer"
+    assert m.sources == {"arp", "ports", "mdns"}
