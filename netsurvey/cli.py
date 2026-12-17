@@ -175,9 +175,27 @@ def _try_xdg(path: Path) -> bool:
         return False
 
 
+def _local_ipv4s() -> list[str]:
+    from .util import have, run_sync
+    ips: list[str] = []
+    if have("ip"):
+        for line in run_sync(["ip", "-o", "-4", "addr", "show"]).splitlines():
+            for tok in line.split():
+                if "/" in tok and not tok.startswith("127."):
+                    ip = tok.split("/")[0]
+                    if ip.count(".") == 3:
+                        ips.append(ip)
+    return ips
+
+
 def cmd_web(args) -> int:
     from .web.app import serve
-    print(green(f"dashboard: http://<this-host>:{args.port}  (Ctrl+C to stop)"))
+    ips = _local_ipv4s() or ["<this-host>"]
+    print(green("dashboard is live — open one of these from your browser:"))
+    for ip in ips:
+        print("   " + green(f"http://{ip}:{args.port}"))
+    print(dim("   (0.0.0.0 just means 'all interfaces' — don't type that in a browser)"))
+    print(dim("   Ctrl+C to stop"))
     serve(host=args.host, port=args.port)
     return 0
 
