@@ -61,4 +61,4 @@ class Collector:
 
 
 # Import concrete collectors so registration happens on package import.
-from . import arp, ping, ports, mdns, ssdp, lldp, snmp, speed, radio  # noqa: E402,F401
+from . import arp, ping, ports, mdns, ssdp, lldp, snmp, speed, wan, radio  # noqa: E402,F401

@@ -3,69 +3,169 @@
 <head>
 <meta charset="utf-8">
 <style>
-  @page { size: A4; margin: 18mm 16mm; @bottom-center { content: "NetSurvey site survey  .  page " counter(page); font-size: 9px; color: #888; } }
+  @page {
+    size: A4; margin: 20mm 16mm 18mm;
+    @top-left { content: "{{ company|upper }} | {{ site|upper }} SITE SURVEY REPORT";
+                font-size: 8px; color: #6b7a90; }
+    @top-right { content: ""; }
+    @bottom-center { content: "NetSurvey 1.0 · © 2026 Hassana Adamou. All rights reserved.  |  Page " counter(page);
+                    font-size: 8px; color: #9aa6b6; }
+  }
+  @page :first { @top-left { content: ""; } }
   * { box-sizing: border-box; }
-  body { font-family: "DejaVu Sans", Arial, sans-serif; color: #1b1b1b; font-size: 11px; line-height: 1.5; }
-  .eyebrow { color: #1d9e75; font-weight: bold; letter-spacing: 3px; font-size: 10px; }
-  h1 { font-size: 26px; margin: 2px 0 2px; }
-  .sub { color: #555; font-size: 14px; margin-bottom: 14px; }
-  .meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
-  .meta td { padding: 2px 8px 2px 0; }
-  .meta .k { color: #777; width: 130px; }
-  h2 { font-size: 15px; margin: 20px 0 6px; border-bottom: 2px solid #1d9e75; padding-bottom: 3px; }
-  .cards { width: 100%; border-collapse: separate; border-spacing: 8px 0; margin: 8px 0; }
-  .cards td { border: 1px solid #e3e3e3; border-radius: 8px; padding: 8px 10px; width: 25%; }
-  .cards .lbl { color: #777; font-size: 9px; }
-  .cards .num { font-size: 20px; font-weight: bold; }
-  table.devs { width: 100%; border-collapse: collapse; margin-top: 6px; }
-  table.devs th { text-align: left; background: #f4f4f4; padding: 5px 6px; border-bottom: 1.5px solid #ddd; font-size: 10px; }
-  table.devs td { padding: 4px 6px; border-bottom: 1px solid #eee; font-size: 10px; vertical-align: top; }
-  .tag { display: inline-block; background: #eef6f2; color: #0f6e56; border-radius: 10px; padding: 0 6px; font-size: 9px; }
-  .muted { color: #999; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; color: #20262e; font-size: 10.5px; line-height: 1.55; }
+  .navy { color: #13284a; }
+  h1 { font-size: 30px; color: #13284a; margin: 0 0 2px; line-height: 1.1; }
+  h2 { font-size: 16px; color: #13284a; margin: 22px 0 8px; border-bottom: 2px solid #2f74d0; padding-bottom: 3px; }
+  h3 { font-size: 12.5px; color: #13284a; margin: 14px 0 5px; }
+  p { margin: 7px 0; }
+  .cover { text-align: center; padding-top: 40px; }
+  .cover img { height: 150px; }
+  .cover .title { font-size: 30px; font-weight: bold; color: #13284a; margin-top: 26px; line-height: 1.12; }
+  .cover .subtitle { font-size: 15px; color: #3a4a63; font-weight: bold; letter-spacing: .5px; margin-top: 4px; }
+  .cover .facts { margin: 46px auto 0; width: 70%; text-align: left; }
+  .cover .facts tr td { padding: 4px 8px; font-size: 12px; }
+  .cover .facts .k { color: #13284a; font-weight: bold; width: 130px; }
+  .band { background: #13284a; color: #fff; font-weight: bold; padding: 8px 12px; font-size: 13px; border-radius: 3px; }
+  table.kv, table.data { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  table.kv td { padding: 5px 8px; border: 1px solid #e4e8ee; vertical-align: top; font-size: 10px; }
+  table.kv td.k { background: #f5f7fa; color: #13284a; font-weight: bold; width: 34%; }
+  table.data th { background: #13284a; color: #fff; text-align: left; padding: 5px 7px; font-size: 9.5px; }
+  table.data td { padding: 5px 7px; border-bottom: 1px solid #e8ebf0; font-size: 9.5px; vertical-align: top; }
+  table.data tr:nth-child(even) td { background: #f6f8fb; }
+  .cards { width: 100%; border-collapse: separate; border-spacing: 7px 0; margin: 10px 0; }
+  .cards td { border: 1px solid #dfe4ec; border-radius: 6px; padding: 8px 10px; width: 25%; text-align: center; }
+  .cards .lbl { color: #6b7a90; font-size: 8.5px; text-transform: uppercase; letter-spacing: .4px; }
+  .cards .num { font-size: 22px; font-weight: bold; color: #13284a; }
+  .cards .num.red { color: #c0392b; }
+  .sev { font-weight: bold; }
+  .sev.High { color: #c0392b; } .sev.Medium { color: #b7791f; } .sev.Low { color: #5e6b7e; }
+  .muted { color: #8a94a3; }
+  .pb { page-break-before: always; }
 </style>
 </head>
 <body>
-  <div class="eyebrow">NETSURVEY</div>
-  <h1>Network Site Survey</h1>
-  <div class="sub">{{ site or "Site survey" }}</div>
 
-  <table class="meta">
-    <tr><td class="k">Client</td><td>{{ client or "—" }}</td><td class="k">Scan type</td><td>{{ meta.verb }} ({{ meta.profile }})</td></tr>
-    <tr><td class="k">Date</td><td>{{ date }}</td><td class="k">Duration</td><td>{{ meta.duration_s }} s</td></tr>
-    <tr><td class="k">Subnets</td><td>{{ ", ".join(meta.subnets) or "auto" }}</td><td class="k">Devices</td><td>{{ meta.device_count }}</td></tr>
-    {% if meta.speed and meta.speed.download_mbps %}
-    <tr><td class="k">WAN speed</td><td>{{ meta.speed.download_mbps }} / {{ meta.speed.upload_mbps }} Mbps</td><td class="k">Contract ref</td><td>{{ contract or "per Sora contract" }}</td></tr>
-    {% endif %}
+<!-- Cover -->
+<div class="cover">
+  {% if logo_uri %}<img src="{{ logo_uri }}" alt="NetSurvey">{% endif %}
+  <div class="title">{{ site|upper }}</div>
+  <div class="subtitle">SITE SURVEY &amp; NETWORK ASSESSMENT</div>
+  <table class="facts">
+    <tr><td class="k">Company</td><td>{{ company }}</td></tr>
+    {% if client %}<tr><td class="k">Client</td><td>{{ client }}</td></tr>{% endif %}
+    <tr><td class="k">Site name</td><td>{{ site }}</td></tr>
+    {% if address %}<tr><td class="k">Site address</td><td>{{ address }}</td></tr>{% endif %}
+    <tr><td class="k">Technician</td><td>{{ technician }}</td></tr>
+    <tr><td class="k">Date</td><td>{{ date }}</td></tr>
+    <tr><td class="k">Scan duration</td><td>{{ duration }} seconds</td></tr>
   </table>
+</div>
 
-  <table class="cards"><tr>
-    <td><div class="lbl">Devices found</div><div class="num">{{ meta.device_count }}</div></td>
-    <td><div class="lbl">Collectors active</div><div class="num">{{ active }}</div></td>
-    <td><div class="lbl">Collectors skipped</div><div class="num">{{ skipped }}</div></td>
-    <td><div class="lbl">Open services</div><div class="num">{{ service_count }}</div></td>
-  </tr></table>
+<!-- 1. Executive Summary -->
+<div class="pb"></div>
+<h2>1. Executive Summary</h2>
+{% for line in exec_lines %}<p>{{ line }}</p>{% endfor %}
 
-  <h2>Device inventory</h2>
-  <table class="devs">
-    <tr><th>IP</th><th>MAC</th><th>Vendor</th><th>Type</th><th>Host</th><th>Open ports</th></tr>
-    {% for d in devices %}
-    <tr>
-      <td>{{ ", ".join(d.ips) }}</td>
-      <td>{{ d.mac or "" }}</td>
-      <td>{{ d.vendor or "" }}</td>
-      <td>{% if d.device_type %}<span class="tag">{{ d.device_type }}</span>{% endif %}</td>
-      <td>{{ d.hostname or "" }}</td>
-      <td>{{ d.open_ports|join(", ") }}</td>
-    </tr>
-    {% endfor %}
-  </table>
+<h3>Site Summary</h3>
+<table class="kv">
+  {% for k, v in summary %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}
+</table>
 
-  <h2>Collector status</h2>
-  <table class="devs">
-    <tr><th>Collector</th><th>Status</th><th>Note</th></tr>
-    {% for name, c in meta.collectors.items() %}
-    <tr><td>{{ name }}</td><td>{{ c.status }}</td><td class="muted">{{ c.note }}</td></tr>
-    {% endfor %}
-  </table>
+<table class="cards"><tr>
+  <td><div class="lbl">Devices found</div><div class="num">{{ device_count }}</div></td>
+  <td><div class="lbl">Categories</div><div class="num">{{ groups|length }}</div></td>
+  <td><div class="lbl">Findings</div><div class="num">{{ findings|length }}</div></td>
+  <td><div class="lbl">High &amp; medium</div><div class="num red">{{ findings|selectattr('severity','in',['High','Medium'])|list|length }}</div></td>
+</tr></table>
+
+<!-- 2. Internet & Speed -->
+<h2>2. Internet Service &amp; Speed Test</h2>
+{% if wan.public_ip or speed.download_mbps %}
+<table class="kv">
+  {% if wan.provider %}<tr><td class="k">Internet Provider</td><td>{{ wan.provider }}</td></tr>{% endif %}
+  {% if wan.public_ip %}<tr><td class="k">Public IP Address</td><td>{{ wan.public_ip }}</td></tr>{% endif %}
+  {% if wan.asn %}<tr><td class="k">ASN</td><td>{{ wan.asn }}</td></tr>{% endif %}
+  {% if wan.reverse_dns %}<tr><td class="k">Reverse DNS</td><td>{{ wan.reverse_dns }}</td></tr>{% endif %}
+  {% if wan.gateway %}<tr><td class="k">ISP Router / Gateway</td><td>{{ wan.gateway }}</td></tr>{% endif %}
+  {% if wan.gateway_latency and wan.gateway_latency.avg_ms is defined %}<tr><td class="k">Latency to gateway</td><td>{{ wan.gateway_latency.avg_ms }} ms avg, jitter {{ wan.gateway_latency.jitter_ms }} ms</td></tr>{% endif %}
+  {% if wan.internet_latency and wan.internet_latency.avg_ms is defined %}<tr><td class="k">Latency to internet</td><td>{{ wan.internet_latency.avg_ms }} ms avg (to 1.1.1.1)</td></tr>{% endif %}
+  <tr><td class="k">Backup internet</td><td>{{ "Detected" if wan.backup else "No backup internet detected" }}</td></tr>
+  {% if speed.download_mbps %}<tr><td class="k">Download</td><td>{{ speed.download_mbps }} Mbps</td></tr>{% endif %}
+  {% if speed.upload_mbps %}<tr><td class="k">Upload</td><td>{{ speed.upload_mbps }} Mbps</td></tr>{% endif %}
+  {% if speed.server %}<tr><td class="k">Test server</td><td>{{ speed.server }}</td></tr>{% endif %}
+  <tr><td class="k">Method</td><td>M-Lab ndt7 (open measurement platform); not Ookla</td></tr>
+</table>
+{% if wan.path %}
+<h3>Internet Path</h3>
+<table class="data">
+  <tr><th>Hop</th><th>Address</th><th>Latency</th></tr>
+  {% for h in wan.path %}<tr><td>{{ h.hop }}</td><td>{{ h.addr }}</td><td>{{ h.latency_ms }}{% if h.latency_ms %} ms{% endif %}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% else %}
+<p class="muted">No internet facts were collected (the appliance may have no outbound internet, or the WAN collector was skipped).</p>
+{% endif %}
+
+<!-- 3. Network Details -->
+<h2>3. Network Details</h2>
+<table class="kv">
+  <tr><td class="k">Surveyed subnets</td><td>{{ meta.subnets|join(', ') or 'auto-detected' }}</td></tr>
+  {% if wan.gateway %}<tr><td class="k">Default gateway</td><td>{{ wan.gateway }}</td></tr>{% endif %}
+  <tr><td class="k">Devices found</td><td>{{ device_count }}</td></tr>
+  <tr><td class="k">Scan type</td><td>{{ meta.verb }} ({{ meta.profile }})</td></tr>
+</table>
+
+<!-- 4. Equipment Inventory -->
+<h2>4. Equipment Inventory</h2>
+<p class="muted">Devices grouped by category. Confidence shows how strong the evidence for the device type is.</p>
+{% for label, members in groups %}
+<h3>{{ label }} ({{ members|length }})</h3>
+<table class="data">
+  <tr><th>Name</th><th>Brand</th><th>IP</th><th>MAC</th><th>Open ports</th><th>Confidence</th></tr>
+  {% for d in members %}
+  <tr>
+    <td>{{ d.display_name }}</td>
+    <td>{{ d.brand or '' }}</td>
+    <td>{{ d.ip_str }}</td>
+    <td>{{ d.mac or '' }}</td>
+    <td>{{ d.ports_str }}</td>
+    <td>{{ d.confidence or '' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endfor %}
+{% if personal_count %}<p class="muted">{{ personal_count }} personal device(s) with randomized MAC addresses (phones, tablets, laptops) were seen and are counted, not listed.</p>{% endif %}
+
+<!-- 5. Findings -->
+<h2>5. Findings &amp; Recommendations</h2>
+{% if findings %}
+<table class="data">
+  <tr><th>#</th><th>Severity</th><th>Finding</th><th>Details</th><th>Recommendation</th></tr>
+  {% for f in findings %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td class="sev {{ f.severity }}">{{ f.severity }}</td>
+    <td>{{ f.title }}</td>
+    <td>{{ f.detail }}</td>
+    <td>{{ f.recommendation }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>No issues were found in this scan.</p>{% endif %}
+
+<!-- 6. Limitations -->
+<h2>6. Limitations</h2>
+<p>{{ limitations }}</p>
+
+<!-- 7. Sign-off -->
+<h2>7. Sign-off</h2>
+<table class="kv">
+  <tr><td class="k">Technician</td><td>{{ technician }}</td></tr>
+  <tr><td class="k">Company</td><td>{{ company }}</td></tr>
+  <tr><td class="k">Date</td><td>{{ date }}</td></tr>
+  <tr><td class="k">Signature</td><td>&nbsp;</td></tr>
+</table>
+
 </body>
 </html>

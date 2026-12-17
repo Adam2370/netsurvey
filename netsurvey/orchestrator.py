@@ -56,9 +56,14 @@ async def run_scan(
         all_devices += r.devices
     merged = merge_devices(all_devices)
     oui.enrich(merged)
+    from .enrich.classify import classify_all
+    from .enrich.probe import probe_all
+    classify_all(merged)
+    probe_all(merged)
     merged.sort(key=lambda d: (sorted(d.ips)[0] if d.ips else "zzz"))
 
     from .collectors.speed import LAST_RESULT as speed
+    from .collectors.wan import LAST as wan_info
 
     meta = {
         "verb": verb,
@@ -67,6 +72,7 @@ async def run_scan(
         "subnets": subnets,
         "device_count": len(merged),
         "speed": speed,
+        "wan": wan_info,
         "collectors": {r.name: {"status": r.status, "note": r.note} for r in results},
         "capabilities": {
             "interfaces": caps.interfaces,

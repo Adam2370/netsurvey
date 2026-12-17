@@ -21,12 +21,19 @@ class Device:
     ips: set[str] = field(default_factory=set)
     hostname: str | None = None
     vendor: str | None = None
-    device_type: str | None = None
+    device_type: str | None = None          # legacy hint from collectors
     os: str | None = None
     open_ports: set[int] = field(default_factory=set)
     services: dict[str, str] = field(default_factory=dict)   # "port/proto" -> banner
     sources: set[str] = field(default_factory=set)           # which collectors saw it
     notes: list[str] = field(default_factory=list)
+    # enrichment (filled by enrich/classify.py)
+    category: str | None = None             # network|ap|camera|pos|printer|voip|tv|audio|iot|server|personal|unknown
+    brand: str | None = None
+    model: str | None = None
+    confidence: str | None = None           # High|Medium|Low
+    personal: bool = False
+    self_signed: bool = False                # set by enrich/probe.py (TLS check)
 
     @property
     def key(self) -> str:
