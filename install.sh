@@ -36,6 +36,12 @@ if $PIP install --help 2>&1 | grep -q break-system-packages; then
 else
   PIPFLAGS=""
 fi
+
+# Ubuntu/Debian ship some pure-Python deps (e.g. typing_extensions) as distro
+# packages that pip cannot uninstall ("no RECORD file"). Install pip-managed
+# copies into /usr/local FIRST so the main install never needs to uninstall them.
+$SUDO $PIP install $PIPFLAGS -U --ignore-installed typing_extensions || true
+
 $SUDO $PIP install $PIPFLAGS ".[all]"
 
 echo
