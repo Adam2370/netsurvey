@@ -59,6 +59,16 @@ and serves a live web dashboard.
 
 ---
 
+## Authorized use only
+
+NetSurvey is built for networks you **own** or have **written permission** to assess. Scanning a network without authorization may be illegal in your country (for example, under computer-misuse and unauthorized-access laws). Before you run it:
+
+- Only scan your own lab, or a network where the owner has given you explicit, written permission.
+- Get authorization in writing before any client or third-party engagement.
+- All radio features are passive by default; active modules require the `--lab` flag and must only be used on your own equipment.
+
+NetSurvey does not store, upload, or transmit your results anywhere. Everything stays on the machine you run it on. You are solely responsible for how you use it. The software is provided under the MIT License, **as-is and without warranty**.
+
 ## Quick start
 
 **One line** (Debian / Ubuntu / Raspberry Pi OS):

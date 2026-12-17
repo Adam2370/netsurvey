@@ -9,3 +9,7 @@ netsurvey-out/
 *.db
 .netsurvey/
 .pytest_cache/
+
+# local image/build helper, not part of the tool
+make_launch.py
+docs/FIELD_GUIDE.md
