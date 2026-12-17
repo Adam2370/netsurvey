@@ -171,11 +171,11 @@ netsurvey (CLI / web)
 
 ## Screenshots
 
-> The dashboard and a sample PDF report. (Add your own screenshots here.)
+The interactive CLI — run `netsurvey` for a banner and menu, or use the subcommands directly.
 
-| Web dashboard | PDF report |
-|---|---|
-| _dashboard.png_ | _report.png_ |
+<p align="center">
+  <img src="docs/screenshots/cli.png" alt="NetSurvey interactive CLI" width="520">
+</p>
 
 ---
 
