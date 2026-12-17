@@ -20,7 +20,7 @@ official Docker base image.
 | rtl_433, rtl-sdr | apt (Phase 3) | GPL-2.0 | sub-GHz RF |
 
 Bundled Python dependencies are all permissive (MIT/BSD/Apache): `jinja2`, `fastapi`,
-`uvicorn`, and optionally `weasyprint` (BSD) and `manuf` (Apache-2.0/GPL dual — used as an
+`uvicorn`, and optionally `weasyprint` (BSD) and `manuf` (Apache-2.0/GPL dual, used as an
 installed dependency, not vendored).
 
 If you redistribute a NetSurvey Docker image, note that it *contains* GPL/NPSL binaries;

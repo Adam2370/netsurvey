@@ -38,7 +38,7 @@ async def _run_and_store(verb: str) -> None:
     try:
         report = await run_scan(verb)
         Store().save_scan(report.devices, report.meta)
-        # report writers are sync/CPU — keep them off the event loop
+        # report writers are sync/CPU, keep them off the event loop
         from ..report.json_report import write_json
         from ..report.pdf import write_pdf
         await loop.run_in_executor(None, write_json, report, str(OUT))

@@ -1,4 +1,4 @@
-"""UPnP/SSDP discovery (TVs, NVRs, media, IoT) — pure Python, no external tool."""
+"""UPnP/SSDP discovery (TVs, NVRs, media, IoT), pure Python, no external tool."""
 from __future__ import annotations
 
 import asyncio

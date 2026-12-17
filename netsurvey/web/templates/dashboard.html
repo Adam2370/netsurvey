@@ -88,7 +88,7 @@ async function load() {
   const g = await (await fetch('/api/graph')).json();
   const m = d.meta || {};
   document.getElementById('meta').textContent =
-    `${m.device_count||0} devices · ${m.verb||'—'} (${m.profile||''}) · ${m.duration_s||0}s` +
+    `${m.device_count||0} devices · ${m.verb||'-'} (${m.profile||''}) · ${m.duration_s||0}s` +
     (m.speed && m.speed.download_mbps ? ` · WAN ${m.speed.download_mbps}/${m.speed.upload_mbps} Mbps` : '');
   document.getElementById('rows').innerHTML = (d.devices||[]).map(x => `<tr>
      <td>${(x.ips||[]).join(', ')}</td><td>${x.vendor||''}</td>

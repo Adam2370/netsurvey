@@ -26,13 +26,13 @@ netsurvey scan all
 ## Why I built it
 
 I'm a network technician. Every new client site starts the same way: *what is actually on this network?*
-Most scanners only sweep one IP range and miss half the room — the cameras that hide from ARP, the
+Most scanners only sweep one IP range and miss half the room, the cameras that hide from ARP, the
 Chromecasts and printers on mDNS, the UPnP media boxes, the smart-home gear on Zigbee and Z-Wave, the
 sub-GHz remotes. I wanted one tool I could carry to a site on a Raspberry Pi, run with a single command,
 and hand the owner a clean report.
 
 NetSurvey is that tool. It runs a fleet of collectors in parallel, each wrapping a best-in-class utility,
-and merges everything into one picture keyed by device identity — then writes a branded PDF, a JSON export,
+and merges everything into one picture keyed by device identity, then writes a branded PDF, a JSON export,
 and serves a live web dashboard.
 
 > **This public, MIT-licensed edition is the Linux / Raspberry Pi version.** It is free to read, use, fork
@@ -43,19 +43,19 @@ and serves a live web dashboard.
 ## What it does
 
 - **Finds everything, not just IP.** IP hosts, services and OS (arp-scan, fping, nmap), service & IoT
-  discovery (mDNS/Bonjour, SSDP/UPnP, ONVIF), network topology (LLDP, SNMP), and — on the Pi — Wi-Fi, BLE,
+  discovery (mDNS/Bonjour, SSDP/UPnP, ONVIF), network topology (LLDP, SNMP), and, on the Pi, Wi-Fi, BLE,
   Zigbee, Z-Wave and sub-GHz RF.
 - **Identifies and classifies** each device into a category (network, access point, camera, POS, printer,
   VoIP phone, TV, audio, IoT, server, personal) with a brand and a confidence level.
-- **Measures the internet** — public IP, ASN/provider, reverse DNS, gateway + internet latency, traceroute
-  path, and a real WAN speed test (M-Lab ndt7, pure-Python — no external binary).
-- **Finds the problems** — a severity-ranked findings engine: plain-HTTP admin pages, management exposed to
+- **Measures the internet:** public IP, ASN/provider, reverse DNS, gateway + internet latency, traceroute
+  path, and a real WAN speed test (M-Lab ndt7, pure-Python, no external binary).
+- **Finds the problems:** a severity-ranked findings engine: plain-HTTP admin pages, management exposed to
   the LAN, Telnet/FTP, SMB/RDP/SQL exposed, self-signed certificates, no backup internet, unidentified and
   personal devices, flat (un-segmented) networks.
-- **Produces a professional report** — a multi-section, branded PDF (executive summary, site summary,
+- **Produces a professional report:** a multi-section, branded PDF (executive summary, site summary,
   internet & speed, equipment inventory by category, findings & recommendations, limitations, sign-off),
   plus JSON and a live web dashboard with an interactive topology graph.
-- **Keeps history** — every scan is stored; `netsurvey diff` shows exactly what changed since last time.
+- **Keeps history:** every scan is stored; `netsurvey diff` shows exactly what changed since last time.
 
 ---
 
@@ -86,7 +86,7 @@ Then:
 
 ```bash
 netsurvey            # interactive menu (banner + options)
-sudo netsurvey scan all   # full survey — sudo adds OS detection + raw-socket scans
+sudo netsurvey scan all   # full survey, sudo adds OS detection + raw-socket scans
 netsurvey web        # dashboard: run scans + download the report from your browser
 ```
 
@@ -95,7 +95,7 @@ netsurvey web        # dashboard: run scans + download the report from your brow
 ## Usage
 
 ```bash
-netsurvey                 # interactive menu — pick a number or type a command
+netsurvey                 # interactive menu, pick a number or type a command
 netsurvey doctor          # show detected interfaces/radios and which collectors are active
 netsurvey scan all        # full survey: IP + services + topology (+ radios if present)
 netsurvey scan quick      # fast IP-only sweep
@@ -147,14 +147,14 @@ radio collectors, this is the kit:
 | Zooz ZST10 700 / Aeotec Z-Stick | Z-Wave |
 | RTL-SDR Blog V4 | sub-GHz (433/868/915 MHz) |
 
-> Buying links: _coming soon._ Some will be affiliate links — if you buy through them the
+> Buying links: _coming soon._ Some will be affiliate links, if you buy through them the
 > project may earn a small commission at no extra cost to you.
 
 ## Design principles
 
 - **One command, zero steps.** Plug in, run, get a PDF.
 - **Hardware-aware.** Every collector declares what it needs. A missing tool or USB radio is *skipped with a
-  note*, never an error — `scan all` succeeds on a bare board with only Ethernet, and the radio collectors
+  note*, never an error, `scan all` succeeds on a bare board with only Ethernet, and the radio collectors
   light up automatically when you plug the hardware into a Pi.
 - **ARM-ready from day one.** Pure Python; a multi-arch Docker image for amd64 and arm64.
 - **Passive and read-only by default.** No settings changed, no logins used. Active/offensive modules are
@@ -181,17 +181,17 @@ netsurvey (CLI / web)
 
 ## Roadmap
 
-- **Phase 1 — core** ✅ IP + service + topology + internet + classification + findings + report + web dashboard
-- **Phase 2** — full UniFi / Meraki / FortiGate API topology, 24h performance monitoring
-- **Phase 3** — radio layers (plug the USB gadgets into the Pi)
-- **Phase 4** — passive security checks, AI summaries, baseline diff export
-- **Phase 5** — Raspberry Pi image, Tailscale remote access, scheduled scans, kiosk UI
+- **Phase 1 (core)** ✅ IP + service + topology + internet + classification + findings + report + web dashboard
+- **Phase 2:** full UniFi / Meraki / FortiGate API topology, 24h performance monitoring
+- **Phase 3:** radio layers (plug the USB gadgets into the Pi)
+- **Phase 4:** passive security checks, AI summaries, baseline diff export
+- **Phase 5:** Raspberry Pi image, Tailscale remote access, scheduled scans, kiosk UI
 
 ---
 
 ## Screenshots
 
-The interactive CLI — run `netsurvey` for a banner and menu, or use the subcommands directly.
+The interactive CLI, run `netsurvey` for a banner and menu, or use the subcommands directly.
 
 <p align="center">
   <img src="docs/screenshots/cli.png" alt="NetSurvey interactive CLI" width="520">
@@ -209,9 +209,9 @@ Associate the author earns from qualifying purchases, at no extra cost to you._
 
 ## Author
 
-**Hassana Adamou** — Network Technician, building toward network security & NOC engineering.
+**Hassana Adamou:** Network Technician, building toward network security & NOC engineering.
 [LinkedIn](https://www.linkedin.com/in/hassana-adamou) · [GitHub](https://github.com/Adam2370)
 
 ## License
 
-[MIT](LICENSE) — free to use, modify and distribute. If NetSurvey helps you, a ⭐ on the repo is appreciated.
+[MIT](LICENSE), free to use, modify and distribute. If NetSurvey helps you, a ⭐ on the repo is appreciated.

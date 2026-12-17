@@ -2,7 +2,7 @@
 
 Each collector wraps one tool, declares what hardware/binaries it needs, and
 returns a list[Device]. If its requirements are missing it is SKIPPED with a
-logged note, never an error — so `scan all` succeeds on a bare board.
+logged note, never an error, so `scan all` succeeds on a bare board.
 """
 from __future__ import annotations
 

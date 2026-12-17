@@ -126,7 +126,7 @@ def cmd_show(_args) -> int:
     store = Store()
     sid = store.last_scan_id()
     if not sid:
-        print(dim("no scans yet — run a scan first"))
+        print(dim("no scans yet, run a scan first"))
         return 1
     _print_rows(list(store.load_devices(sid).values()))
     return 0
@@ -152,7 +152,7 @@ def cmd_diff(_args) -> int:
 def cmd_open(args) -> int:
     pdf = _latest_pdf(getattr(args, "out", DEFAULT_OUT))
     if not pdf:
-        print(dim("no report yet — run a scan first"))
+        print(dim("no report yet, run a scan first"))
         return 1
     size = pdf.stat().st_size
     print("Report :", green(str(pdf)), dim(f"({size // 1024} KB)"))
@@ -160,7 +160,7 @@ def cmd_open(args) -> int:
         print(dim("opened in your PDF viewer"))
     else:
         host = os.uname().nodename if hasattr(os, "uname") else "hasking"
-        print(dim("headless server — copy it to your machine with:"))
+        print(dim("headless server, copy it to your machine with:"))
         print(f"   scp {host}:{pdf} .")
     return 0
 
@@ -196,10 +196,10 @@ def _local_ipv4s() -> list[str]:
 def cmd_web(args) -> int:
     from .web.app import serve
     ips = _local_ipv4s() or ["<this-host>"]
-    print(green("dashboard is live — open one of these from your browser:"))
+    print(green("dashboard is live, open one of these from your browser:"))
     for ip in ips:
         print("   " + green(f"http://{ip}:{args.port}"))
-    print(dim("   (0.0.0.0 just means 'all interfaces' — don't type that in a browser)"))
+    print(dim("   (0.0.0.0 just means 'all interfaces', don't type that in a browser)"))
     print(dim("   Ctrl+C to stop"))
     serve(host=args.host, port=args.port)
     return 0
@@ -256,7 +256,7 @@ def interactive() -> int:
                 break
         action = action or ALIASES.get(choice)
         if not action:
-            print(amber(f"  '{choice}' not recognised — pick a number or type scan/doctor/open/diff/web/q\n"))
+            print(amber(f"  '{choice}' not recognised, pick a number or type scan/doctor/open/diff/web/q\n"))
             continue
         try:
             action()
