@@ -176,16 +176,21 @@ def _try_xdg(path: Path) -> bool:
 
 
 def _local_ipv4s() -> list[str]:
+    """Reachable IPv4s for the dashboard, skipping loopback and virtual bridges."""
     from .util import have, run_sync
-    ips: list[str] = []
+    skip = ("docker", "br-", "veth", "virbr", "lo")
+    real, virt = [], []
     if have("ip"):
         for line in run_sync(["ip", "-o", "-4", "addr", "show"]).splitlines():
-            for tok in line.split():
-                if "/" in tok and not tok.startswith("127."):
-                    ip = tok.split("/")[0]
-                    if ip.count(".") == 3:
-                        ips.append(ip)
-    return ips
+            parts = line.split()
+            if len(parts) < 4:
+                continue
+            ifname = parts[1]
+            ip = next((t.split("/")[0] for t in parts if "/" in t and t.count(".") == 3), None)
+            if not ip or ip.startswith("127."):
+                continue
+            (virt if ifname.startswith(skip) else real).append(ip)
+    return real or virt   # prefer real NICs; fall back to whatever we found
 
 
 def cmd_web(args) -> int:
