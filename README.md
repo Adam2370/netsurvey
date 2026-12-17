@@ -54,13 +54,20 @@ docker run --rm --net=host --privileged -v "$PWD/out:/out" \
 
 ## Usage
 
+Run `netsurvey` with no arguments for an interactive menu (banner + numbered
+options; pick a number or type `scan`, `doctor`, `open`, `diff`, `web`). Or use
+the subcommands directly:
+
 ```bash
+netsurvey                 # interactive menu
 netsurvey doctor          # show detected interfaces/radios and which collectors are active
 netsurvey scan all        # full survey: IP + services + topology (+ radios if present)
 netsurvey scan quick      # fast IP-only sweep
 sudo netsurvey scan all   # sudo gives nmap OS detection and raw-socket collectors
 netsurvey scan all --subnet 192.168.1.0/24 --profile deep --json
+netsurvey show            # reprint the last scan as a table
 netsurvey diff            # changes since the previous scan
+netsurvey open            # locate the last PDF (prints the scp line to copy it)
 netsurvey web             # dashboard at http://<host>:8787
 netsurvey authorize --client "West Grove Pizza" --site "Garden Grove" --contract WO-123
 ```
