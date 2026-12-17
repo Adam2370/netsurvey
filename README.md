@@ -25,7 +25,7 @@ netsurvey scan all
 
 ## Why I built it
 
-I'm a network technician. Every new client site starts the same way: *what is actually on this network?*
+I'm a network engineer. Every new client site starts the same way: *what is actually on this network?*
 Most scanners only sweep one IP range and miss half the room, the cameras that hide from ARP, the
 Chromecasts and printers on mDNS, the UPnP media boxes, the smart-home gear on Zigbee and Z-Wave, the
 sub-GHz remotes. I wanted one tool I could carry to a site on a Raspberry Pi, run with a single command,
