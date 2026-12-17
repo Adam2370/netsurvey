@@ -15,7 +15,7 @@ SUDO=""
 
 APT_TOOLS=(
   arp-scan nmap fping avahi-utils nbtscan snmp lldpd tshark tcpdump
-  iproute2 usbutils python3-pip python3-venv
+  traceroute iputils-ping iproute2 usbutils python3-pip python3-venv
   # weasyprint system deps:
   libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libffi-dev
 )

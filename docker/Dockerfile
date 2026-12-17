@@ -4,7 +4,7 @@ FROM python:3.12-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       arp-scan nmap fping avahi-utils nbtscan snmp lldpd tshark tcpdump \
-      iproute2 usbutils \
+      traceroute iproute2 usbutils \
       libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libffi8 \
     && rm -rf /var/lib/apt/lists/*
 
