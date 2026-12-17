@@ -6,20 +6,40 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
 <style>
   body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #0f1115; color: #e8e8e8; }
-  header { padding: 14px 20px; background: #15181e; border-bottom: 1px solid #262b33; }
-  header b { color: #1d9e75; }
-  .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; height: calc(100vh - 54px); }
+  header { padding: 12px 20px; background: #15181e; border-bottom: 1px solid #262b33;
+           display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  header .brand { font-size: 17px; }
+  header .brand b { color: #1d9e75; }
+  .btn { background: #1d9e75; color: #04231a; border: 0; border-radius: 7px; padding: 7px 14px;
+         font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn.secondary { background: #2a2f38; color: #e8e8e8; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .status { margin-left: auto; font-size: 13px; color: #9aa4b2; }
+  .status.run { color: #e0a21e; }
+  .status.err { color: #e2605f; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#1d9e75; margin-right:6px; }
+  .dot.run { background:#e0a21e; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; height: calc(100vh - 53px); }
   #cy { height: 100%; border-right: 1px solid #262b33; }
-  .panel { overflow: auto; padding: 14px 18px; }
+  .panel { overflow: auto; padding: 12px 18px; }
+  .meta { color: #9aa4b2; font-size: 12px; margin-bottom: 10px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th { text-align: left; color: #9aa4b2; border-bottom: 1px solid #2a2f38; padding: 6px; position: sticky; top: 0; background: #0f1115; }
-  td { padding: 6px; border-bottom: 1px solid #1c2129; }
+  td { padding: 6px; border-bottom: 1px solid #1c2129; vertical-align: top; }
   .tag { background: #11352a; color: #4fd1a5; border-radius: 10px; padding: 1px 8px; font-size: 11px; }
-  .meta { color: #9aa4b2; font-size: 12px; margin-bottom: 10px; }
+  a.dl { color: #4fd1a5; text-decoration: none; font-size: 13px; }
 </style>
 </head>
 <body>
-<header><b>NetSurvey</b> &nbsp; network dashboard</header>
+<header>
+  <div class="brand"><b>NetSurvey</b> &nbsp;<span style="color:#9aa4b2">by Hassana Adamou</span></div>
+  <button class="btn" id="btn-full" onclick="scan('all')">Run full scan</button>
+  <button class="btn secondary" id="btn-quick" onclick="scan('quick')">Quick scan</button>
+  <a class="btn secondary" href="/report.pdf" target="_blank" style="text-decoration:none">Download PDF</a>
+  <a class="btn secondary" href="/report.json" target="_blank" style="text-decoration:none">JSON</a>
+  <div class="status" id="status"><span class="dot"></span>idle</div>
+</header>
 <div class="wrap">
   <div id="cy"></div>
   <div class="panel">
@@ -29,15 +49,48 @@
   </div>
 </div>
 <script>
+let polling = null;
+
+function setStatus(txt, cls) {
+  const el = document.getElementById('status');
+  el.className = 'status ' + (cls || '');
+  el.innerHTML = `<span class="dot ${cls==='run'?'run':''}"></span>${txt}`;
+}
+function setBusy(b) {
+  document.getElementById('btn-full').disabled = b;
+  document.getElementById('btn-quick').disabled = b;
+}
+
+async function scan(verb) {
+  const r = await fetch('/api/scan?verb=' + verb, { method: 'POST' });
+  if (r.status === 409) { setStatus('a scan is already running', 'run'); return; }
+  setBusy(true);
+  setStatus('scanning (' + verb + ')…', 'run');
+  if (!polling) polling = setInterval(pollStatus, 2000);
+}
+
+async function pollStatus() {
+  const s = await (await fetch('/api/status')).json();
+  if (s.running) {
+    setStatus(`scanning (${s.verb})… ${s.elapsed||0}s`, 'run');
+    setBusy(true);
+  } else {
+    clearInterval(polling); polling = null;
+    setBusy(false);
+    if (s.error) setStatus('error: ' + s.error, 'err');
+    else setStatus('done', '');
+    await load();
+  }
+}
+
 async function load() {
   const d = await (await fetch('/api/latest')).json();
   const g = await (await fetch('/api/graph')).json();
   const m = d.meta || {};
   document.getElementById('meta').textContent =
-    `${m.device_count||0} devices · ${m.verb||''} (${m.profile||''}) · ${m.duration_s||0}s` +
+    `${m.device_count||0} devices · ${m.verb||'—'} (${m.profile||''}) · ${m.duration_s||0}s` +
     (m.speed && m.speed.download_mbps ? ` · WAN ${m.speed.download_mbps}/${m.speed.upload_mbps} Mbps` : '');
-  const rows = document.getElementById('rows');
-  rows.innerHTML = (d.devices||[]).map(x => `<tr>
+  document.getElementById('rows').innerHTML = (d.devices||[]).map(x => `<tr>
      <td>${(x.ips||[]).join(', ')}</td><td>${x.vendor||''}</td>
      <td>${x.device_type?`<span class="tag">${x.device_type}</span>`:''}</td>
      <td>${x.hostname||''}</td><td>${(x.open_ports||[]).join(', ')}</td></tr>`).join('');
@@ -54,7 +107,13 @@ async function load() {
     ]
   });
 }
-load();
+
+// on load, show the last scan and resume polling if one is mid-flight
+(async () => {
+  await load();
+  const s = await (await fetch('/api/status')).json();
+  if (s.running) { setBusy(true); setStatus(`scanning (${s.verb})…`, 'run'); polling = setInterval(pollStatus, 2000); }
+})();
 </script>
 </body>
 </html>
