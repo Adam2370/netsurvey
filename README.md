@@ -130,6 +130,26 @@ needed after it's up.
 
 ---
 
+## Hardware (for the Raspberry Pi edition)
+
+NetSurvey runs on any Linux box with only Ethernet. To carry it to a site and unlock the
+radio collectors, this is the kit:
+
+| Part | What it's for |
+|---|---|
+| Raspberry Pi 5 (8GB) | the appliance itself |
+| Official 27W USB-C power supply | stable power for the Pi 5 |
+| microSD card 64GB+ (A2) or an NVMe HAT + SSD | the OS and scan history |
+| Case with active cooling | the Pi 5 runs warm under load |
+| Alfa AWUS036ACM / AWUS036AXML | Wi-Fi monitor-mode adapter |
+| Nordic nRF52840 USB dongle | BLE sniffing |
+| Sonoff Zigbee 3.0 USB dongle (or CC2531) | Zigbee |
+| Zooz ZST10 700 / Aeotec Z-Stick | Z-Wave |
+| RTL-SDR Blog V4 | sub-GHz (433/868/915 MHz) |
+
+> Buying links: _coming soon._ Some will be affiliate links — if you buy through them the
+> project may earn a small commission at no extra cost to you.
+
 ## Design principles
 
 - **One command, zero steps.** Plug in, run, get a PDF.
@@ -178,6 +198,14 @@ The interactive CLI — run `netsurvey` for a banner and menu, or use the subcom
 </p>
 
 ---
+
+## Support the project
+
+If NetSurvey is useful to you, a ⭐ on the repo helps more than anything. If you'd like to
+back development, sponsor links will be added here soon.
+
+_Affiliate disclosure: the hardware section may contain Amazon affiliate links. As an Amazon
+Associate the author earns from qualifying purchases, at no extra cost to you._
 
 ## Author
 
