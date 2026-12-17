@@ -219,7 +219,7 @@ Associate the author earns from qualifying purchases, at no extra cost to you._
 
 ## Author
 
-**Hassana Adamou:** Network Technician, building toward network security & NOC engineering.
+**Hassana Adamou:** Network Engineer, building toward network security & NOC engineering.
 [LinkedIn](https://www.linkedin.com/in/hassana-adamou) · [GitHub](https://github.com/Adam2370)
 
 ## License
