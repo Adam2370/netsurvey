@@ -4,12 +4,26 @@ from __future__ import annotations
 import asyncio
 import ipaddress
 import logging
+import os
 import shutil
 import socket
 import subprocess
 from dataclasses import dataclass
+from pathlib import Path
 
 log = logging.getLogger("netsurvey")
+
+
+def user_base() -> Path:
+    """Home dir of the invoking user, even under sudo (so outputs don't go to /root)."""
+    sudo_user = os.environ.get("SUDO_USER")
+    if sudo_user:
+        try:
+            import pwd
+            return Path(pwd.getpwnam(sudo_user).pw_dir)
+        except Exception:  # noqa: BLE001
+            pass
+    return Path.home()
 
 
 def have(tool: str) -> bool:

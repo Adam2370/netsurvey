@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 from .models import Device
+from .util import user_base
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS scans (
@@ -28,8 +29,8 @@ CREATE INDEX IF NOT EXISTS idx_dev_scan ON devices(scan_id);
 
 
 class Store:
-    def __init__(self, path: str | Path = "~/.netsurvey/netsurvey.db"):
-        self.path = Path(path).expanduser()
+    def __init__(self, path: str | Path | None = None):
+        self.path = Path(path).expanduser() if path else user_base() / ".netsurvey" / "netsurvey.db"
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(self.path)
         self.db.executescript(SCHEMA)

@@ -12,9 +12,9 @@ from pathlib import Path
 from . import __version__
 from .orchestrator import run_scan
 from .store import Store
-from .util import detect_capabilities
+from .util import detect_capabilities, user_base
 
-DEFAULT_OUT = "~/netsurvey-out"
+DEFAULT_OUT = str(user_base() / "netsurvey-out")
 
 # ---------------------------------------------------------------- colors / banner
 _NO_COLOR = bool(os.environ.get("NO_COLOR")) or not sys.stdout.isatty()
@@ -280,6 +280,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    # keep the terminal clean: WeasyPrint/fontTools/PIL are very chatty at INFO
+    for noisy in ("weasyprint", "fontTools", "fontTools.subset", "fontTools.ttLib", "PIL"):
+        logging.getLogger(noisy).setLevel(logging.ERROR)
     argv = sys.argv[1:] if argv is None else argv
     if not argv:                       # bare `netsurvey` -> interactive menu
         return interactive()
